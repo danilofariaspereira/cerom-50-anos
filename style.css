@@ -1,0 +1,537 @@
+* {
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    overflow: hidden;
+    background: #000;
+}
+
+.game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Menu Principal */
+.main-menu {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.game-title {
+    font-size: 4rem;
+    color: #fff;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    margin-bottom: 20px;
+    animation: titleGlow 2s infinite alternate;
+}
+
+.game-subtitle {
+    font-size: 1.5rem;
+    color: #ffdf73;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    margin-bottom: 40px;
+}
+
+.character-select {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.character-select h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.characters {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.character {
+    cursor: pointer;
+    padding: 15px;
+    border: 3px solid transparent;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.character:hover, .character.selected {
+    border-color: #ffdf73;
+    background: rgba(255, 223, 115, 0.2);
+    transform: scale(1.05);
+}
+
+.character img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.character span {
+    color: white;
+    font-weight: bold;
+}
+
+.start-button, .continue-button, .restart-button, .next-phase-button {
+    padding: 15px 30px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.start-button:hover, .continue-button:hover, .restart-button:hover, .next-phase-button:hover {
+    background: linear-gradient(45deg, #ff5252, #ff7979);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Mapa de Progresso */
+.progress-map {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.progress-map h2 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.map-path {
+    display: flex;
+    gap: 100px;
+    margin-bottom: 50px;
+}
+
+.phase {
+    text-align: center;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+.phase.completed {
+    opacity: 1;
+}
+
+.phase.current {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.phase-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.phase span {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Área do Jogo */
+.game-area {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #87CEEB;
+    overflow: hidden;
+}
+
+.ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timer, .lifes, .points, .phase-name {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.timer {
+    color: #ffdf73;
+}
+
+.phase-name {
+    color: #00ff00;
+}
+
+.game-world {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 80px);
+    overflow: hidden;
+}
+
+.background {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background-size: cover;
+    background-repeat: repeat-x;
+    animation: backgroundMove 20s infinite linear;
+}
+
+/* Backgrounds das fases */
+.background.classroom {
+    background: linear-gradient(180deg, #87CEEB 0%, #E6F3FF 30%, #F5F5DC 100%);
+    background-image: 
+        /* Paredes */
+        linear-gradient(90deg, #D2B48C 0px, #D2B48C 20px, transparent 20px, transparent 780px, #D2B48C 780px),
+        /* Chão */
+        linear-gradient(0deg, #8B4513 0px, #8B4513 100px, #D2B48C 100px, #D2B48C 200px),
+        /* Quadro */
+        linear-gradient(45deg, #2F4F4F 0px, #2F4F4F 300px, transparent 300px),
+        /* Janelas */
+        linear-gradient(90deg, transparent 100px, #87CEEB 100px, #87CEEB 150px, transparent 150px, transparent 300px, #87CEEB 300px, #87CEEB 350px, transparent 350px, transparent 500px, #87CEEB 500px, #87CEEB 550px, transparent 550px, transparent 700px, #87CEEB 700px, #87CEEB 750px, transparent 750px);
+    background-size: 800px 400px, 800px 400px, 300px 200px, 800px 400px;
+    background-position: 0 0, 0 0, 50px 50px, 0 0;
+    background-repeat: repeat-x, repeat-x, no-repeat, repeat-x;
+}
+
+/* Elementos da sala de aula */
+.classroom-furniture {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    pointer-events: none;
+    animation: backgroundMove 20s infinite linear;
+}
+
+.desk {
+    position: absolute;
+    width: 80px;
+    height: 50px;
+    background: #8B4513;
+    border: 2px solid #654321;
+    border-radius: 5px;
+}
+
+.desk::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 10px;
+    width: 60px;
+    height: 30px;
+    background: #8B4513;
+    border: 2px solid #654321;
+    border-radius: 3px;
+}
+
+.chair {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: #8B4513;
+    border: 2px solid #654321;
+    border-radius: 3px;
+}
+
+.chair::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 5px;
+    width: 30px;
+    height: 20px;
+    background: #8B4513;
+    border: 2px solid #654321;
+    border-radius: 2px;
+}
+
+.blackboard {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    width: 300px;
+    height: 200px;
+    background: #2F4F4F;
+    border: 5px solid #8B4513;
+    border-radius: 10px;
+}
+
+.blackboard::before {
+    content: 'CEROM GAMES';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.window {
+    position: absolute;
+    width: 100px;
+    height: 150px;
+    background: linear-gradient(45deg, #87CEEB, #B0E0E6);
+    border: 3px solid #8B4513;
+    border-radius: 5px;
+}
+
+.window::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #8B4513;
+}
+
+.window::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background: #8B4513;
+}
+
+.background.forest {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect width="800" height="400" fill="%2300ff00"/><rect y="300" width="800" height="100" fill="%23228b22"/><rect x="100" y="200" width="50" height="100" fill="%238b4513"/><rect x="200" y="150" width="50" height="150" fill="%238b4513"/><rect x="300" y="180" width="50" height="120" fill="%238b4513"/><rect x="400" y="160" width="50" height="140" fill="%238b4513"/><rect x="500" y="190" width="50" height="110" fill="%238b4513"/><rect x="600" y="170" width="50" height="130" fill="%238b4513"/></svg>');
+}
+
+.background.castle {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect width="800" height="400" fill="%23add8e6"/><rect y="300" width="800" height="100" fill="%23696969"/><rect x="100" y="200" width="200" height="100" fill="%23gray"/><rect x="300" y="150" width="200" height="150" fill="%23gray"/><rect x="500" y="180" width="200" height="120" fill="%23gray"/><polygon points="200,200 300,150 400,200" fill="%23red"/><polygon points="400,150 500,100 600,150" fill="%23red"/><polygon points="600,180 700,130 800,180" fill="%23red"/></svg>');
+}
+
+@keyframes backgroundMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.player {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background-image: url(img/aluna_correndo_transparente.gif);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    bottom: 100px;
+    left: 50px;
+    z-index: 5;
+    transition: all 0.1s ease;
+}
+
+.player.jumping {
+    animation: playerJump 600ms ease-out;
+}
+
+@keyframes playerJump {
+    0% { bottom: 100px; }
+    50% { bottom: 250px; }
+    100% { bottom: 100px; }
+}
+
+.enemy, .boss {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    font-size: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    bottom: 100px;
+    right: -100px;
+    z-index: 5;
+    background: rgba(255, 0, 0, 0.3);
+    border-radius: 50%;
+    animation: enemyBounce 2s infinite;
+}
+
+.boss {
+    width: 120px;
+    height: 120px;
+    font-size: 70px;
+    background: rgba(255, 0, 0, 0.5);
+    animation: bossBounce 1.5s infinite;
+}
+
+@keyframes enemyBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes bossBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.1); }
+}
+
+.animeEnemy {
+    animation: animeEnemy 15s infinite linear, enemyBounce 2s infinite;
+}
+
+.animeBoss {
+    animation: animeEnemy 20s infinite linear, bossBounce 1.5s infinite;
+}
+
+@keyframes animeEnemy {
+    from { right: -100px; }
+    to { right: 110%; }
+}
+
+/* Game Over e Victory */
+.game-over, .victory {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.game-over-content, .victory-content {
+    text-align: center;
+    color: white;
+}
+
+.game-over-content h2 {
+    color: #ff4444;
+    font-size: 6rem;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 6px rgba(255, 0, 0, 0.5);
+    animation: gameOverPulse 1s infinite alternate;
+}
+
+.victory-content h2 {
+    color: #00ff00;
+    font-size: 6rem;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 6px rgba(0, 255, 0, 0.5);
+    animation: victoryGlow 1s infinite alternate;
+}
+
+.game-over-content p, .victory-content p {
+    font-size: 2rem;
+    margin-bottom: 50px;
+    color: #fff;
+}
+
+@keyframes gameOverPulse {
+    from { transform: scale(1); text-shadow: 3px 3px 6px rgba(255, 0, 0, 0.5); }
+    to { transform: scale(1.1); text-shadow: 3px 3px 6px rgba(255, 0, 0, 0.8); }
+}
+
+@keyframes victoryGlow {
+    from { transform: scale(1); text-shadow: 3px 3px 6px rgba(0, 255, 0, 0.5); }
+    to { transform: scale(1.1); text-shadow: 3px 3px 6px rgba(0, 255, 0, 0.8); }
+}
+
+/* Efeitos especiais */
+.player.lost {
+    animation: playerLost 1s ease-in-out;
+    transform: scale(2);
+}
+
+@keyframes playerLost {
+    0% { transform: scale(1); }
+    50% { transform: scale(2); }
+    100% { transform: scale(2); }
+}
+
+.boss.defeated {
+    animation: bossDefeated 2s ease-in-out;
+}
+
+@keyframes bossDefeated {
+    0% { transform: scale(1); }
+    25% { transform: scale(0.8); }
+    50% { transform: scale(1.2); }
+    75% { transform: scale(0.6); }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes titleGlow {
+    from { text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 255, 255, 0.5); }
+    to { text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 255, 255, 0.8); }
+}
+
+/* Responsive para mobile */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2.5rem;
+    }
+    
+    .game-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .player {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .enemy {
+        width: 60px;
+        height: 60px;
+        font-size: 40px;
+    }
+    
+    .boss {
+        width: 100px;
+        height: 100px;
+        font-size: 60px;
+    }
+    
+    .map-path {
+        gap: 50px;
+    }
+    
+    .phase-icon {
+        font-size: 3rem;
+    }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerom Games - Escola do Futuro</title>
+    <link rel="shortcut icon" href="img/game-ouve-h.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Menu Principal -->
+        <div class="main-menu" id="mainMenu">
+            <h1 class="game-title">CEROM GAMES</h1>
+            <p class="game-subtitle">Escola do Futuro</p>
+            <button class="start-button" id="startButton">Iniciar Aventura</button>
+            <div class="character-select">
+                <h3>Escolha seu personagem:</h3>
+                <div class="characters">
+                    <div class="character" data-char="girl">
+                        <img src="img/aluna_correndo_transparente.gif" alt="Menina">
+                        <span>Menina</span>
+                    </div>
+                    <div class="character" data-char="boy">
+                        <img src="img/aluna_correndo_transparente.gif" alt="Menino">
+                        <span>Menino</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mapa de Progresso -->
+        <div class="progress-map" id="progressMap" style="display: none;">
+            <h2>Mapa da Aventura</h2>
+            <div class="map-path">
+                <div class="phase completed" data-phase="1">
+                    <div class="phase-icon">🏫</div>
+                    <span>Sala de Aula</span>
+                </div>
+                <div class="phase" data-phase="2">
+                    <div class="phase-icon">🌳</div>
+                    <span>Mata</span>
+                </div>
+                <div class="phase" data-phase="3">
+                    <div class="phase-icon">🏰</div>
+                    <span>Castelo</span>
+                </div>
+            </div>
+            <button class="continue-button" id="continueButton">Continuar</button>
+        </div>
+
+        <!-- Jogo Principal -->
+        <div class="game-area" id="gameArea" style="display: none;">
+            <div class="ui">
+                <div class="timer" id="timer">180</div>
+                <div class="lifes" id="lifes">5</div>
+                <div class="points" id="points">0</div>
+                <div class="phase-name" id="phaseName">Sala de Aula</div>
+            </div>
+            
+            <div class="game-world" id="gameWorld">
+                <div class="background" id="background"></div>
+                <div class="classroom-furniture" id="classroomFurniture">
+                    <!-- Quadro -->
+                    <div class="blackboard"></div>
+                    <!-- Janelas -->
+                    <div class="window" style="top: 80px; right: 100px;"></div>
+                    <div class="window" style="top: 80px; right: 250px;"></div>
+                    <div class="window" style="top: 80px; right: 400px;"></div>
+                    <!-- Mesas e cadeiras -->
+                    <div class="desk" style="bottom: 100px; left: 200px;"></div>
+                    <div class="chair" style="bottom: 80px; left: 220px;"></div>
+                    <div class="desk" style="bottom: 100px; left: 350px;"></div>
+                    <div class="chair" style="bottom: 80px; left: 370px;"></div>
+                    <div class="desk" style="bottom: 100px; left: 500px;"></div>
+                    <div class="chair" style="bottom: 80px; left: 520px;"></div>
+                    <div class="desk" style="bottom: 100px; left: 650px;"></div>
+                    <div class="chair" style="bottom: 80px; left: 670px;"></div>
+                    <div class="desk" style="bottom: 100px; left: 800px;"></div>
+                    <div class="chair" style="bottom: 80px; left: 820px;"></div>
+                    <div class="desk" style="bottom: 100px; left: 950px;"></div>
+                    <div class="chair" style="bottom: 80px; left: 970px;"></div>
+                </div>
+                <div class="player" id="player"></div>
+                <div class="enemy" id="enemy">💀</div>
+                <div class="boss" id="boss" style="display: none;">👹</div>
+            </div>
+            
+            <div class="game-over" id="gameOver" style="display: none;">
+                <div class="game-over-content">
+                    <h2>VOCÊ PERDEU!</h2>
+                    <p>Continue tentando!</p>
+                    <button class="restart-button" id="restartButton">Reiniciar</button>
+                </div>
+            </div>
+
+            <div class="victory" id="victory" style="display: none;">
+                <div class="victory-content">
+                    <h2>VITÓRIA!</h2>
+                    <p>Você derrotou o mestre!</p>
+                    <button class="next-phase-button" id="nextPhaseButton">Próxima Fase</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
